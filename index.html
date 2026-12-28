@@ -141,9 +141,57 @@
             th, td {
                 font-size: 10px !important;
                 padding: 6px !important;
+                color: #000 !important;
+                background: #fff !important;
+                overflow-wrap: anywhere !important;
             }
+            thead th { background: #0A192F !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            #printableArea img { max-width: 90px !important; max-height: 100px !important; object-fit: contain !important; }
+            #printableArea .hidden.print\:block { display: block !important; }
         }
     </style>
+
+    <meta name="theme-color" content="#0A192F">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Next Generation Personal Information Management System">
+<style id="ngpims-premium-loader-and-shortcuts">
+/* Premium translucent glass loader */
+#ngpimsLoadingOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,13,27,.34);backdrop-filter:blur(13px) saturate(155%);-webkit-backdrop-filter:blur(13px) saturate(155%)}
+#ngpimsLoadingOverlay.active{display:flex}
+.ngp-loader-card{position:relative;isolation:isolate;overflow:hidden;width:min(360px,100%);padding:32px 27px;border:1px solid rgba(255,255,255,.34);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.09));box-shadow:0 24px 80px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.34);text-align:center;color:#fff}
+.ngp-loader-card:before{content:"";position:absolute;inset:-55% auto auto -20%;width:140%;height:100%;z-index:-1;background:radial-gradient(ellipse,rgba(245,190,82,.19),transparent 65%);pointer-events:none}
+.ngp-loader-ring{width:66px;height:66px;margin:0 auto 18px;border-radius:50%;border:3px solid rgba(255,255,255,.22);border-top-color:#f7d58a;border-right-color:#fff4d7;animation:ngpSpin .9s linear infinite;box-shadow:0 0 26px rgba(245,205,125,.22)}
+@keyframes ngpSpin{to{transform:rotate(360deg)}}
+.ngp-loader-title{font-size:18px;font-weight:750;letter-spacing:.01em;color:#fff}
+.ngp-loader-sub{font-size:12px;color:rgba(239,246,255,.88);margin-top:8px}
+.ngp-loader-track{height:3px;margin-top:20px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.20)}
+.ngp-loader-track:after{content:"";display:block;width:38%;height:100%;border-radius:9px;background:linear-gradient(90deg,#d6a84c,#fff2c8);box-shadow:0 0 12px rgba(255,225,160,.65);animation:ngpLoadTrack 1.25s ease-in-out infinite alternate}
+@keyframes ngpLoadTrack{from{transform:translateX(-8%)}to{transform:translateX(175%)}}
+#ngpimsStaticWebsites{margin:0 auto 22px;width:100%;max-width:980px;padding:0 16px}
+.ngp-static-websites{display:flex;flex-wrap:wrap;gap:9px 18px;align-items:center;padding:14px 16px;border:1px solid rgba(148,163,184,.24);border-radius:14px;background:rgba(255,255,255,.72);box-shadow:0 5px 18px rgba(15,23,42,.05)}
+.dark .ngp-static-websites{background:rgba(15,23,42,.42);border-color:rgba(148,163,184,.18)}
+.ngp-static-link{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:3px 0;color:#334155;text-decoration:none;font-size:13px;font-weight:650;overflow-wrap:anywhere;transition:opacity .18s}
+.dark .ngp-static-link{color:#e2e8f0}
+.ngp-static-link:hover{opacity:.72;text-decoration:underline}
+.ngp-static-link i{flex:none}
+.ngp-static-link-en{font-size:11px;font-weight:500;opacity:.7;margin-left:3px}
+
+/* NGPIMS premium ID card, compact activity loader and floating quick access */
+#ngpimsLoadingOverlay{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}
+.ngp-loader-card{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);background:linear-gradient(145deg,rgba(10,25,47,.94),rgba(3,10,22,.88));border:1px solid rgba(245,158,11,.45);pointer-events:auto}
+#ngpimsQuickAccess{position:fixed;right:18px;bottom:20px;z-index:100020;width:58px;height:58px;border-radius:20px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(145deg,#fbbf24,#d97706);color:#071426;box-shadow:0 12px 32px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.55);display:none;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
+#ngpimsQuickAccessPanel{position:fixed;z-index:100019;left:12px;right:12px;bottom:90px;max-width:520px;margin:auto;padding:18px;border:1px solid rgba(245,158,11,.35);border-radius:24px;background:rgba(8,22,42,.97);color:#fff;box-shadow:0 22px 70px rgba(0,0,0,.42);backdrop-filter:blur(18px);transform:translateY(24px);opacity:0;visibility:hidden;transition:transform .28s ease,opacity .28s ease,visibility .28s}
+#ngpimsQuickAccessPanel.open{transform:translateY(0);opacity:1;visibility:visible}
+.ngp-quick-link{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;font-size:14px;font-weight:650}
+.ngp-quick-link i{width:22px;text-align:center;font-size:18px}
+#ngpimsQuickAccessPanel .ngp-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(max-width:360px){#ngpimsQuickAccessPanel .ngp-quick-grid{grid-template-columns:1fr}}
+@media print{.ngp-id-print-body{margin:0!important;background:#fff!important}.ngp-id-card{width:85.6mm;height:54mm;box-sizing:border-box;border:1.2mm solid #d6a84c;border-radius:4mm;overflow:hidden;position:relative;font-family:Arial,sans-serif;background:linear-gradient(120deg,#071a33,#102c50);color:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}.ngp-id-card *{box-sizing:border-box}.ngp-id-head{height:12mm;background:#f4bd4f;color:#071a33;display:flex;align-items:center;justify-content:center;gap:2mm;font-weight:800;font-size:10pt;letter-spacing:.5px}.ngp-id-body{display:flex;gap:3mm;padding:3mm;height:40mm}.ngp-id-photo{width:25mm;height:31mm;object-fit:cover;border:1mm solid #f4bd4f;border-radius:2mm;background:#fff}.ngp-id-details{min-width:0;flex:1}.ngp-id-name{font-size:12pt;font-weight:800;line-height:1.15;margin:1mm 0 2mm;overflow-wrap:anywhere}.ngp-id-line{font-size:7.2pt;line-height:1.55;color:#f8fafc;overflow-wrap:anywhere}.ngp-id-footer{position:absolute;bottom:2mm;right:3mm;font-size:6pt;color:#f4bd4f}.ngp-id-org{font-size:7pt;font-weight:700}.ngp-id-print-wrap{display:flex;gap:8mm;flex-wrap:wrap;align-items:flex-start}}
+
+</style>
+
 </head>
 <body class="bg-policeBg dark:bg-policeDarkBg text-gray-800 dark:text-gray-100 lg:pl-72">
 
@@ -257,7 +305,7 @@
             <!-- Print All Data Button (Fixed & Functional) -->
             <div class="p-4 border-t border-policeYellow/10">
                 <button onclick="printAllData()" class="w-full py-2.5 px-4 bg-policeYellow hover:bg-amber-400 rounded-xl text-policeNavy font-bold text-xs flex items-center justify-center gap-2 transition shadow-lg">
-                    <span>মোঃ মেহেদী হাসান</span>
+                    <span>MD. MEHEDI HASAN</span>
                 </button>
             </div>
 
@@ -272,7 +320,7 @@
             <!-- Loading Spinner -->
             <div id="dataLoader" class="flex flex-col items-center justify-center py-20">
                 <div class="w-12 h-12 border-4 border-policeNavy dark:border-gray-700 border-t-policeYellow rounded-full animate-spin"></div>
-                <p class="mt-3 text-sm font-semibold text-policeNavy dark:text-policeYellow">তথ্য লোড করা হচ্ছে...</p>
+                <p class="mt-3 text-sm font-semibold text-policeNavy dark:text-policeYellow">তথ্য লোড হচ্ছে...</p>
             </div>
         </main>
     </div>
@@ -425,6 +473,7 @@
         }
 
         async function syncData() {
+            window.NGPIMS_MANUAL_SYNC = true;
             const syncIcon = document.getElementById('syncIcon');
             if(syncIcon) syncIcon.classList.add('animate-spin');
 
@@ -438,13 +487,16 @@
             } catch (err) {
                 console.error("Sync Error: ", err);
             } finally {
+                window.NGPIMS_MANUAL_SYNC = false;
                 if(syncIcon) syncIcon.classList.remove('animate-spin');
                 document.getElementById('dataLoader')?.classList.add('hidden');
             }
         }
 
         // UI Renderer
+        window.renderAppUI = renderAppUI;
         function renderAppUI() {
+            window.appData = appData; window.activeSheet = activeSheet; window.searchQuery = searchQuery;
             const sheets = Object.keys(appData);
             if (sheets.length === 0) return;
 
@@ -457,6 +509,10 @@
             renderActiveScreen();
         }
 
+        window.NGPIMS_GoDashboard = function() {
+            const profile = Object.keys(appData || {}).find(k => k.toLowerCase() === 'profile');
+            if (profile) { activeSheet = profile; searchQuery = ''; renderAppUI(); }
+        };
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebarOverlay');
@@ -580,6 +636,7 @@
 
         // Updated Professional Profile View with High-End Graphic Design & Robust QR Code
         function renderProfileView(container, sheetInfo) {
+            window.NGPIMS_CURRENT_PROFILE = (sheetInfo.data || [])[0] || {};
             const headers = sheetInfo.headers;
             const rows = sheetInfo.data;
             const profileData = rows[0] || {};
@@ -625,8 +682,8 @@
                             </div>
                   
                                 <div class="flex gap-2 no-print">
-                                    <button onclick="window.print()" class="bg-white/10 hover:bg-white/20 text-policeYellow font-bold px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow-xl border border-policeYellow/30 transition">
-                                        <i class="fa-solid fa-print"></i> প্রিন্ট
+                                    <button onclick="printProfessionalIDCard()" class="bg-white/10 hover:bg-white/20 text-policeYellow font-bold px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow-xl border border-policeYellow/30 transition">
+                                        <i class="fa-solid fa-id-card"></i> আইডি কার্ড
                                     </button>
                                     <button onclick="openModal(0)" class="bg-policeYellow hover:bg-amber-400 text-policeNavy font-bold px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow-xl transition">
                                         <i class="fa-solid fa-pen-to-square"></i> সম্পাদনা
@@ -821,78 +878,97 @@
             container.innerHTML = html;
         }
 
+        // Dashboard profile -> professional photo ID card print
+        function printProfessionalIDCard() {
+            const profileKey = Object.keys(appData || {}).find(k => k.toLowerCase() === 'profile');
+            const profileSheet = profileKey ? appData[profileKey] : null;
+            const p = window.NGPIMS_CURRENT_PROFILE || (profileSheet && profileSheet.data && profileSheet.data[0]) || {};
+            const pick = (...keys) => {
+                for (const k of keys) {
+                    if (p[k] !== undefined && p[k] !== null && String(p[k]).trim()) return String(p[k]).trim();
+                }
+                const wanted = keys.map(k => String(k).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g, ''));
+                const actual = Object.keys(p).find(k => wanted.includes(String(k).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g, '')));
+                return actual && p[actual] !== undefined && p[actual] !== null && String(p[actual]).trim() ? String(p[actual]).trim() : '—';
+            };
+            // The embedded Base64 portrait is the application's canonical profile photo.
+            const photo = (typeof DIRECT_BASE64_PROFILE_PHOTO === 'string' && DIRECT_BASE64_PROFILE_PHOTO.startsWith('data:image/'))
+                ? DIRECT_BASE64_PROFILE_PHOTO
+                : pick('Photo','photo','Image','image','Picture','picture');
+            const name = pick('নাম (বাংলা)','Name','নাম');
+            const rank = pick('পদবি','Designation','Rank','র‍্যাঙ্ক');
+            const bp = pick('বিপি','BP_No','BP Number','BP');
+            const ngpimsId = pick('NGPIMS ID','NGPIMS_ID','NGPIMS_ID_Number','NGPIMS Id');
+            const mobile = pick('মোবাইল নাম্বার','মোবাইল নম্বর (সরকারি)','Mobile','Mobile_No');
+            const unit = pick('বর্তমান মেইন ইউনিট','বর্তমান ইউনিট','Posting_Place','Unit');
+            const safe = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            const image = photo && photo !== '—' ? `<img class="ngp-id-photo" src="${safe(photo)}" alt="Profile photo">` : `<div class="ngp-id-photo ngp-id-no-photo">PHOTO</div>`;
+            const w = window.open('', '_blank', 'width=900,height=700');
+            if (!w) { alert('প্রিন্ট উইন্ডো খোলা যায়নি। পপআপ অনুমতি দিন।'); return; }
+            w.document.write(`<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>NGPIMS  ID Card</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:15mm}*{box-sizing:border-box}body{font-family:'Hind Siliguri',Arial,sans-serif;background:#fff;margin:0;padding:12mm}.ngp-id-card{width:85.6mm;height:54mm;box-sizing:border-box;border:1.2mm solid #d6a84c;border-radius:4mm;overflow:hidden;position:relative;background:linear-gradient(120deg,#071a33,#102c50);color:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}.ngp-id-head{height:12mm;background:#f4bd4f;color:#071a33;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10pt;letter-spacing:.5px}.ngp-id-body{display:flex;gap:3mm;padding:3mm;height:40mm}.ngp-id-photo{width:25mm;height:31mm;flex:0 0 25mm;object-fit:cover;border:1mm solid #f4bd4f;border-radius:2mm;background:#fff}.ngp-id-no-photo{display:flex;align-items:center;justify-content:center;color:#102c50;font-size:8pt}.ngp-id-details{min-width:0;flex:1}.ngp-id-name{font-size:12pt;font-weight:800;line-height:1.15;margin:1mm 0 2mm;overflow-wrap:anywhere}.ngp-id-line{font-size:7.2pt;line-height:1.55;color:#f8fafc;overflow-wrap:anywhere}.ngp-id-footer{position:absolute;bottom:2mm;right:3mm;font-size:6pt;color:#f4bd4f}.ngp-id-org{font-size:7pt;font-weight:700}</style></head><body><div class="ngp-id-card"><div class="ngp-id-head">BANGLADESH POLICE </div><div class="ngp-id-body">${image}<div class="ngp-id-details"><div class="ngp-id-line">পজিশন: 129882</div><div class="ngp-id-name">${safe(name)}</div><div class="ngp-id-line">পদবি: ${safe(rank)}</div><div class="ngp-id-line">বিপি নম্বর: ${safe(bp)}</div><div class="ngp-id-line">যোগদান: 11-11-2018</div><div class="ngp-id-line">মোবাইল: ${safe(mobile)}</div><div class="ngp-id-line">ইউনিট: ${safe(unit)}</div></div></div><div class="ngp-id-footer">OFFICIAL PERSONAL IDENTITY PROFILE</div></div><script>function doPrint(){const im=[...document.images];Promise.all(im.map(x=>x.complete?Promise.resolve():new Promise(r=>{x.onload=r;x.onerror=r}))).then(()=>setTimeout(()=>window.print(),250))}window.onload=doPrint;<\/script></body></html>`);
+            w.document.close();
+        }
+
         // Print All Sheets Data Combined with Full Auto-Detection of Headers and Data
         function printAllData() {
             if (!appData || Object.keys(appData).length === 0) {
                 alert('প্রিন্ট করার মতো কোনো ডেটা পাওয়া যায়নি। দয়া করে ডেটা লোড হওয়া পর্যন্ত অপেক্ষা করুন।');
                 return;
             }
-
-            let combinedHtml = `
-                <!DOCTYPE html>
-                <html lang="bn">
-                <head>
-                    <meta charset="UTF-8">
-                    <title>Next Generation Personal Information Management System</title>
-                    <style>
-                        body { font-family: 'Hind Siliguri', sans-serif; padding: 20px; color: #000; background: #fff; }
-                        h1, h2, h3 { text-align: center; color: #0A192F; }
-                        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; margin-top: 10px; table-layout: auto; }
-                        th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; font-size: 11px; word-wrap: break-word; overflow-wrap: anywhere; }
-                        th { background-color: #0A192F; color: #fff; }
-                        img { width: 45px; height: 45px; object-fit: cover; border-radius: 6px; }
-                        .sheet-section { page-break-after: always; margin-bottom: 40px; }
-                    </style>
-                </head>
-                <body>
-                    <h1>Next Generation Personal Information Management System</h1>
-                    <h2 style="margin-bottom: 25px;">সকল তথ্যের সমন্বিত ও স্বয়ংক্রিয় পূর্ণাঙ্গ প্রতিবেদন</h2>
-            `;
-
-            for (const [sheetName, sheetInfo] of Object.entries(appData)) {
-                combinedHtml += `<div class="sheet-section"><h3>শীটের নাম: ${sheetName}</h3>`;
-                const headers = sheetInfo.headers || [];
-                const rows = sheetInfo.data || [];
-
-                if (rows.length > 0) {
-                    combinedHtml += `<table><thead><tr><th style="width: 50px; text-align: center;">ক্রমিক</th>`;
-                    headers.forEach(h => combinedHtml += `<th>${h.replace(/_/g, ' ')}</th>`);
-                    combinedHtml += `</tr></thead><tbody>`;
-
+            const esc = value => String(value === undefined || value === null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            const isImageValue = (header, value) => {
+                const h = String(header || '').toLowerCase();
+                const v = String(value || '').trim();
+                return !!v && (h.includes('photo') || h.includes('image') || h.includes('picture') || h.includes('ছবি') || h.includes('avatar') || /^data:image\//i.test(v) || (/^https?:\/\//i.test(v) && /\.(png|jpe?g|gif|webp|bmp)(\?|#|$)/i.test(v)));
+            };
+            const displayValue = (header, value) => {
+                if (value === undefined || value === null || value === '') return '<span class="empty">—</span>';
+                if (isImageValue(header, value)) return `<img class="data-photo" src="${esc(value)}" alt="${esc(header)}">`;
+                if (typeof value === 'object') return `<pre>${esc(JSON.stringify(value, null, 2))}</pre>`;
+                return esc(value).replace(/\n/g, '<br>');
+            };
+            let combinedHtml = `<!doctype html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MHNGPIMS - সকল তথ্যের প্রতিবেদন</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+                @page{size:auto;margin:12mm}*{box-sizing:border-box}body{font-family:'Hind Siliguri',Arial,sans-serif;padding:0;color:#111;background:#fff;font-size:11px}h1,h2,h3{text-align:center;color:#0A192F;margin:0 0 8px}h1{font-size:20px}h2{font-size:15px;margin-bottom:22px}.sheet-section{margin:0 0 24px;page-break-after:auto;break-after:auto}.sheet-section:not(:first-of-type){page-break-before:always;break-before:page}h3{font-size:15px;padding:8px;border-bottom:2px solid #0A192F;margin:0 0 12px}table{width:100%;border-collapse:collapse;margin:8px 0 20px;table-layout:auto}thead{display:table-header-group}tr{page-break-inside:avoid;break-inside:avoid}th,td{border:1px solid #aaa;padding:6px 7px;text-align:left;font-size:10px;vertical-align:middle;overflow-wrap:anywhere;word-break:normal}th{background:#0A192F!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}td .data-photo{display:block;width:58px;height:68px;object-fit:cover;border:1px solid #bbb;border-radius:4px}.empty{color:#777}pre{white-space:pre-wrap;margin:0;font:inherit}.no-data{text-align:center;color:#666;padding:14px;border:1px dashed #aaa}@media screen{body{padding:20px;max-width:1200px;margin:auto}}
+                </style></head><body><h1>বাংলাদেশ পুলিশ</h1><h2>MHNGPIMS — সকল তথ্যের সমন্বিত ও পূর্ণাঙ্গ প্রতিবেদন</h2>`;
+            const sheetEntries = Object.entries(appData);
+            sheetEntries.forEach(([sheetName, sheetInfo]) => {
+                const headers = Array.isArray(sheetInfo.headers) ? sheetInfo.headers : [];
+                const rows = Array.isArray(sheetInfo.data) ? sheetInfo.data : [];
+                combinedHtml += `<section class="sheet-section"><h3>শীটের নাম: ${esc(sheetName)}</h3>`;
+                if (headers.length && rows.length) {
+                    combinedHtml += '<table><thead><tr><th style="width:42px;text-align:center">ক্রমিক</th>';
+                    headers.forEach(h => combinedHtml += `<th>${esc(String(h).replace(/_/g, ' '))}</th>`);
+                    combinedHtml += '</tr></thead><tbody>';
                     rows.forEach((row, i) => {
-                        combinedHtml += `<tr><td style="text-align: center; font-weight: bold;">${i + 1}</td>`;
-                        headers.forEach(h => {
-                            const val = row[h] || '';
-                            const isImg = h.toLowerCase().includes('photo') || h.toLowerCase().includes('image') || val.startsWith('data:image/') || val.startsWith('http');
-                            if (isImg && val.length > 5) {
-                                combinedHtml += `<td><img src="${val}"></td>`;
-                            } else {
-                                combinedHtml += `<td>${val}</td>`;
-                            }
-                        });
-                        combinedHtml += `</tr>`;
+                        combinedHtml += `<tr><td style="text-align:center;font-weight:bold">${i + 1}</td>`;
+                        headers.forEach(h => combinedHtml += `<td>${displayValue(h, row ? row[h] : '')}</td>`);
+                        combinedHtml += '</tr>';
                     });
-                    combinedHtml += `</tbody></table>`;
+                    combinedHtml += '</tbody></table>';
+                } else if (rows.length) {
+                    combinedHtml += '<table><thead><tr><th>ক্রমিক</th><th>তথ্য</th></tr></thead><tbody>';
+                    rows.forEach((row, i) => combinedHtml += `<tr><td>${i + 1}</td><td><pre>${esc(JSON.stringify(row, null, 2))}</pre></td></tr>`);
+                    combinedHtml += '</tbody></table>';
                 } else {
-                    combinedHtml += `<p style="text-align: center; color: #666;">এই শীটে কোনো তথ্য নেই</p>`;
+                    combinedHtml += '<p class="no-data">এই শীটে কোনো তথ্য নেই</p>';
                 }
-                combinedHtml += `</div>`;
-            }
-
-            combinedHtml += `</body></html>`;
-
+                combinedHtml += '</section>';
+            });
+            combinedHtml += '</body></html>';
             const printWin = window.open('', '_blank');
             if (!printWin) {
                 alert('পপআপ ব্লক করা রয়েছে! দয়া করে ব্রাউজারের পপআপ ব্লকার বন্ধ করে পুনরায় চেষ্টা করুন।');
                 return;
             }
+            printWin.document.open();
             printWin.document.write(combinedHtml);
             printWin.document.close();
             printWin.focus();
-            setTimeout(() => {
-                printWin.print();
-                printWin.close();
-            }, 600);
+            const waitForImages = () => {
+                const images = Array.from(printWin.document.images);
+                return Promise.all(images.map(img => img.complete ? Promise.resolve() : new Promise(resolve => { img.onload = resolve; img.onerror = resolve; })));
+            };
+            waitForImages().then(() => setTimeout(() => { printWin.focus(); printWin.print(); }, 350));
         }
 
         function openModal(rowIdx = null) {
@@ -1053,5 +1129,133 @@
             }
         }
     </script>
+
+
+<div id="ngpimsQuickAccessPanel" role="dialog" aria-label="কুইক একসেস">
+  <div class="flex items-center justify-between mb-4">
+    <div><div class="font-extrabold text-base text-amber-300">NGPIMS ID -129882</div><div class="text-xs text-slate-300 mt-1">দ্রুত প্রয়োজনীয় বাটন</div></div>
+    <button type="button" onclick="toggleNGPIMSQuickAccess(false)" class="w-9 h-9 rounded-xl bg-white/10 text-white"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div id="ngpimsQuickLinks" class="ngp-quick-grid"></div>
+</div>
+<button id="ngpimsQuickAccess" type="button" aria-label="Quick Access" onclick="toggleNGPIMSQuickAccess()" title="Quick Access"><i class="fa-solid fa-layer-group"></i></button>
+
+<!-- NGPIMS premium activity loader -->
+<div id="ngpimsLoadingOverlay" aria-live="polite" aria-label="লোড হচ্ছে">
+  <div class="ngp-loader-card">
+    <div class="ngp-loader-ring"></div>
+    <div class="ngp-loader-title">অনুগ্রহ করে অপেক্ষা করুন</div>
+    <div class="ngp-loader-sub" id="ngpimsLoadingMessage">নিরাপদভাবে তথ্য প্রক্রিয়াকরণ হচ্ছে...</div>
+    <div class="ngp-loader-track" aria-hidden="true"></div>
+  </div>
+</div>
+
+<script id="ngpims-premium-loader-and-websites-script">
+(() => {
+  const loader = document.getElementById('ngpimsLoadingOverlay');
+  const loaderMessage = document.getElementById('ngpimsLoadingMessage');
+  let requestCount = 0, loaderTimer = null;
+  const nativeFetch = window.fetch.bind(window);
+  window.fetch = async (...args) => {
+    const rawUrl = String(args[0] || '');
+    const hasLocalSnapshot = !!localStorage.getItem('POLICE_APP_DATA_CACHE');
+    const isBackgroundRefresh = rawUrl.includes('getAllData') && hasLocalSnapshot && !window.NGPIMS_MANUAL_SYNC;
+    if (!isBackgroundRefresh) {
+      requestCount++;
+      if (loaderMessage) loaderMessage.textContent =
+        rawUrl.includes('action=login') ? 'লগইন যাচাই করা হচ্ছে...' :
+        rawUrl.includes('getAllData') ? 'তথ্য লোড হচ্ছে...' :
+        'আপনার অনুরোধ প্রক্রিয়াকরণ হচ্ছে...';
+      if (loaderTimer) clearTimeout(loaderTimer);
+      loaderTimer = setTimeout(() => loader?.classList.add('active'), 180);
+    }
+    try { return await nativeFetch(...args); }
+    finally {
+      if (!isBackgroundRefresh) {
+        requestCount = Math.max(0, requestCount - 1);
+        if (!requestCount) {
+          if (loaderTimer) clearTimeout(loaderTimer);
+          loaderTimer = null;
+          loader?.classList.remove('active');
+        }
+      }
+    }
+  };
+
+  // ওয়েবসাইটের নাম/লিংক/আইকন/রং পরিবর্তন করতে এই array-টি সম্পাদনা করুন।
+  const customWebsites = [
+  { url: "https://mhsumon536.github.io/Motorcycle-Maintenance-/", icon: "fa-solid fa-motorcycle", color: "#4285f4", bn: "Motorcycle"},
+    { url: "https://mhsumon536.github.io/daily-income-and-expense-account/", icon: "fa-solid fa-coins", color: "#ff8c00", bn: "আমার হিসাব " },          
+            { url: "https://mhsumon536.github.io/Personal-Meals-Account/", icon: "fa-solid fa-kitchen-set", color: "#85090d", bn: "ম্যাচের হিসাব"},       
+            { url: "https://mhsumon536.github.io/Logistic-Management-System-/", icon: "fa-brands fa-slack", color: "#ff0800", bn: "লজিস্টিক "},                                  
+            { url: "https://mhsumon536.github.io/BP-CC-FROM-NO-10/", icon: "fa-solid fa-chart-bar", color: "#5511f2", bn: "বিপি ফরম-১০"},
+            { url: "https://www.google.com/webhp", icon: "fa-brands fa-google", color: "#4285f4", bn: "Google" },
+    
+  ];
+  const safeUrl = value => {
+    try { const parsed = new URL(value, location.href); return ['http:','https:'].includes(parsed.protocol) ? parsed.href : ''; }
+    catch (_) { return ''; }
+  };
+  const links = document.getElementById('ngpimsQuickLinks');
+  if (links) {
+    const dash = document.createElement('button');
+    dash.type = 'button'; dash.className = 'ngp-quick-link text-left';
+    dash.innerHTML = '<i class="fa-solid fa-grip text-amber-300"></i><span>Dashboard</span>';
+    dash.addEventListener('click', () => {
+      if (window.appData && Object.keys(window.appData).length) {
+        const profile = Object.keys(window.appData).find(k => k.toLowerCase() === 'profile');
+        if (profile) { window.NGPIMS_GoDashboard(); }
+      }
+      toggleNGPIMSQuickAccess(false);
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    links.appendChild(dash);
+    customWebsites.forEach(item => {
+      const url = safeUrl(item.url); if (!url || !item.bn) return;
+      const a = document.createElement('a');
+      a.className = 'ngp-quick-link'; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      const icon = document.createElement('i'); icon.className = item.icon || 'fa-solid fa-link';
+      if (/^#[0-9a-f]{6}$/i.test(item.color || '')) icon.style.color = item.color;
+      const label = document.createElement('span'); label.textContent = item.bn + (item.en ? ' / ' + item.en : '');
+      a.append(icon,label);
+      a.addEventListener('click', () => toggleNGPIMSQuickAccess(false));
+      links.appendChild(a);
+    });
+  }
+  const updateQuickVisibility = () => {
+    const btn = document.getElementById('ngpimsQuickAccess');
+    if (btn) btn.style.display = document.getElementById('appScreen')?.classList.contains('hidden') ? 'none' : 'flex';
+  };
+  window.toggleNGPIMSQuickAccess = (force) => {
+    const panel = document.getElementById('ngpimsQuickAccessPanel');
+    const shouldOpen = typeof force === 'boolean' ? force : !panel.classList.contains('open');
+    panel.classList.toggle('open', shouldOpen);
+  };
+  const observer = new MutationObserver(updateQuickVisibility);
+  const app = document.getElementById('appScreen');
+  if (app) observer.observe(app, {attributes:true,attributeFilter:['class']});
+  updateQuickVisibility();
+
+  // Browser install prompt + single-file web app manifest.
+  const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#102c50"/><stop offset="1" stop-color="#030a16"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><path d="M70 110h372v292H70z" fill="none" stroke="#f4bd4f" stroke-width="16" rx="35"/><text x="256" y="292" font-family="Arial,sans-serif" font-size="112" font-weight="800" text-anchor="middle" fill="#f4bd4f">MHNGPIMS</text></svg>`;
+  const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+  const manifest = {name:'MHNGPIMS',short_name:'MHNGPIMS',description:'Next Generation Personal Information Management System',start_url:location.href,display:'standalone',background_color:'#030a16',theme_color:'#0A192F',icons:[{src:iconUrl,sizes:'any',type:'image/svg+xml',purpose:'any maskable'}]};
+  const manifestLink = document.createElement('link'); manifestLink.rel='manifest';
+  manifestLink.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(manifest));
+  document.head.appendChild(manifestLink);
+  const appleIcon = document.createElement('link'); appleIcon.rel='apple-touch-icon'; appleIcon.href=iconUrl; document.head.appendChild(appleIcon);
+  let installPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt=e; showInstallControl(); });
+  function showInstallControl(){
+    if(document.getElementById('ngpimsInstallButton')) return;
+    const b=document.createElement('button'); b.id='ngpimsInstallButton'; b.className='fixed left-4 bottom-5 z-[100020] px-4 py-3 rounded-2xl bg-policeNavy text-policeYellow shadow-xl border border-amber-400 font-bold text-xs';
+    b.innerHTML='<i class="fa-solid fa-download mr-2"></i> অ্যাপ ইনস্টল';
+    b.onclick=async()=>{ if(!installPrompt){alert('এই ব্রাউজারে সরাসরি ইনস্টল অপশন পাওয়া যাচ্ছে না। ব্রাউজারের মেনু থেকে “Add to Home screen” নির্বাচন করুন।');return;} installPrompt.prompt(); await installPrompt.userChoice; installPrompt=null; b.remove(); };
+    document.body.appendChild(b);
+  }
+  if(window.matchMedia('(display-mode: standalone)').matches) document.documentElement.classList.add('ngpims-installed');
+})();
+</script>
+
 </body>
 </html>
